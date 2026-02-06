@@ -1,0 +1,169 @@
+.section {
+    padding: 60px 0;
+    background: linear-gradient(135deg, #004d41 0%, #005C4D 100%);
+}
+
+.searchContainer {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.title {
+    text-align: center;
+    color: white;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+
+.searchForm {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 12px;
+    background: white;
+    padding: 12px;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.inputGroup {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.icon {
+    position: absolute;
+    left: 16px;
+    color: #999;
+}
+
+.input {
+    width: 100%;
+    padding: 14px 16px 14px 48px;
+    border: 2px solid #f0f0f0;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    transition: border-color 0.3s ease;
+}
+
+.input:focus {
+    outline: none;
+    border-color: #D4AF37;
+}
+
+.input::placeholder {
+    color: #999;
+}
+
+.suggestions {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    z-index: 100;
+    overflow: hidden;
+    padding: 8px;
+    border: 1px solid #eee;
+}
+
+.suggestionItem {
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background 0.2s ease;
+    font-size: 0.9rem;
+    color: var(--text-color);
+}
+
+.suggestionItem:hover {
+    background: var(--background-color, #f8f9fa);
+    color: var(--primary-color);
+}
+
+.suggestionItem svg {
+    color: #999;
+}
+
+.suggestionItem:hover svg {
+    color: var(--primary-color);
+}
+
+.searchBtn {
+    padding: 14px 40px;
+    background: #FF5E14;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.searchBtn:hover {
+    background: #e54d0a;
+    box-shadow: 0 4px 12px rgba(255, 94, 20, 0.3);
+}
+
+.quickLinks {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.quickLinksLabel {
+    color: white;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.quickLink {
+    padding: 8px 16px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    color: white;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.quickLink:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 968px) {
+    .searchForm {
+        grid-template-columns: 1fr;
+    }
+
+    .searchBtn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .section {
+        padding: 40px 0;
+    }
+
+    .title {
+        font-size: 1.5rem;
+    }
+
+    .quickLinks {
+        justify-content: center;
+    }
+}

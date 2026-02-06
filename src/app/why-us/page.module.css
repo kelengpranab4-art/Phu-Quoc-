@@ -1,0 +1,72 @@
+.intro {
+    max-width: 800px;
+    margin: 0 auto 60px;
+    text-align: center;
+}
+
+.intro h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: var(--text-color);
+}
+
+.intro p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--text-light);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    margin-bottom: 80px;
+}
+
+.card {
+    text-align: center;
+    padding: 40px 30px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.icon {
+    color: var(--secondary-color);
+    margin-bottom: 24px;
+    display: inline-block;
+    padding: 20px;
+    background: #F0F9F8;
+    border-radius: 50%;
+}
+
+.title {
+    font-family: var(--font-playfair);
+    font-size: 1.5rem;
+    margin-bottom: 16px;
+    color: var(--text-color);
+}
+
+.description {
+    color: var(--text-light);
+    line-height: 1.6;
+}
+
+.cta {
+    text-align: center;
+    background: #F0F9F8;
+    padding: 60px;
+    border-radius: 20px;
+}
+
+.cta h3 {
+    font-size: 2rem;
+    margin-bottom: 30px;
+    color: var(--primary-color);
+    font-family: var(--font-playfair);
+}

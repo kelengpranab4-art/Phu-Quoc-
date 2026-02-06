@@ -1,0 +1,65 @@
+.floatingContainer {
+    position: fixed;
+    right: 30px;
+    bottom: 170px;
+    /* Offset to sit above the GestureHUD and FloatingContact buttons */
+    z-index: 9999;
+}
+
+.triggerBtn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--primary-color);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+}
+
+.triggerBtn:hover {
+    background: white;
+    transform: scale(1.1);
+    box-shadow: 0 15px 30px rgba(0, 77, 64, 0.15);
+}
+
+.triggerBtn.active {
+    background: var(--primary-color);
+    color: white;
+}
+
+.tooltip {
+    position: absolute;
+    right: 80px;
+    background: white;
+    padding: 8px 15px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(10px);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.triggerBtn:hover .tooltip {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+@media (max-width: 768px) {
+    .floatingContainer {
+        right: 20px;
+        bottom: 140px;
+    }
+}

@@ -1,0 +1,25 @@
+.marqueeContainer {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: var(--primary-color);
+    padding: 16px 0;
+    white-space: nowrap;
+}
+
+.track {
+    display: inline-block;
+}
+
+.text {
+    font-family: var(--font-playfair);
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: white;
+    /* Lightest tint of primary */
+    margin-right: 40px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-style: italic;
+    opacity: 0.9;
+}

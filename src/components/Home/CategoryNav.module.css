@@ -1,0 +1,314 @@
+.categorySection {
+    padding: 80px 20px;
+    background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.categorySection::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+        radial-gradient(circle at 20% 30%, rgba(96, 165, 250, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(192, 132, 252, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+.categoriesGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 40px;
+    padding: 20px;
+}
+
+.categoryItem {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: fadeInUp 0.6s ease-out forwards;
+    animation-delay: var(--animation-delay);
+    opacity: 0;
+    overflow: visible;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.categoryItem:hover {
+    transform: translateY(-12px) scale(1.05);
+}
+
+.categoryItem.active .iconWrapper {
+    transform: scale(1.1) rotateY(360deg);
+}
+
+.iconWrapper {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform-style: preserve-3d;
+}
+
+.iconBackground {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.1),
+        0 2px 8px rgba(0, 0, 0, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    overflow: hidden;
+}
+
+.categoryItem:hover .iconBackground {
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.15),
+        0 8px 16px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+    transform: translateZ(20px);
+    border-color: var(--category-color);
+}
+
+.gradientOrb {
+    position: absolute;
+    inset: -20%;
+    background: radial-gradient(circle at center,
+            var(--category-color) 0%,
+            transparent 70%);
+    opacity: 0;
+    transition: all 0.6s ease;
+    animation: orbPulse 3s ease-in-out infinite;
+}
+
+@keyframes orbPulse {
+
+    0%,
+    100% {
+        transform: scale(0.8);
+        opacity: 0.2;
+    }
+
+    50% {
+        transform: scale(1.2);
+        opacity: 0.4;
+    }
+}
+
+.categoryItem:hover .gradientOrb {
+    opacity: 0.6;
+    transform: scale(1.5);
+}
+
+.icon {
+    width: 40px;
+    height: 40px;
+    color: var(--category-color);
+    position: relative;
+    z-index: 2;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.categoryItem:hover .icon {
+    transform: scale(1.2) rotateZ(10deg);
+    filter: drop-shadow(0 4px 12px var(--category-color));
+}
+
+.categoryItem.active .icon {
+    animation: iconBounce 0.6s ease-out;
+}
+
+@keyframes iconBounce {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    25% {
+        transform: scale(1.3) rotateZ(-10deg);
+    }
+
+    50% {
+        transform: scale(0.9) rotateZ(10deg);
+    }
+
+    75% {
+        transform: scale(1.15) rotateZ(-5deg);
+    }
+}
+
+/* Particle effects */
+.particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.categoryItem:hover .particles {
+    opacity: 1;
+}
+
+.particle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: var(--category-color);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: particleFloat 2s ease-in-out infinite;
+    animation-delay: calc(var(--particle-index) * 0.15s);
+    box-shadow: 0 0 10px var(--category-color);
+}
+
+@keyframes particleFloat {
+    0% {
+        transform: translate(-50%, -50%) rotate(calc(var(--particle-index) * 60deg)) translateY(0) scale(0);
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) rotate(calc(var(--particle-index) * 60deg)) translateY(-60px) scale(1);
+        opacity: 0;
+    }
+}
+
+.categoryName {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1e293b;
+    text-align: center;
+    margin: 0;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 1;
+    max-width: 120px;
+    line-height: 1.4;
+}
+
+.categoryItem:hover .categoryName {
+    color: var(--category-color);
+    transform: scale(1.05);
+    font-weight: 700;
+}
+
+/* Ripple effect */
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--category-color) 0%, transparent 70%);
+    transform: translate(-50%, -50%) scale(0);
+    animation: rippleEffect 1s ease-out forwards;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes rippleEffect {
+    to {
+        transform: translate(-50%, -50%) scale(4);
+        opacity: 0;
+    }
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+    .categoriesGrid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .categorySection {
+        padding: 60px 15px;
+    }
+
+    .categoriesGrid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+        padding: 10px;
+    }
+
+    .iconWrapper {
+        width: 70px;
+        height: 70px;
+    }
+
+    .icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .categoryName {
+        font-size: 12px;
+        max-width: 90px;
+    }
+
+    .particle {
+        width: 4px;
+        height: 4px;
+    }
+}
+
+@media (max-width: 480px) {
+    .categoriesGrid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+    }
+
+    .iconWrapper {
+        width: 60px;
+        height: 60px;
+    }
+
+    .icon {
+        width: 24px;
+        height: 24px;
+    }
+
+    .categoryName {
+        font-size: 11px;
+        max-width: 80px;
+    }
+}

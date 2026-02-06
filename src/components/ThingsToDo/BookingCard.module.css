@@ -1,0 +1,282 @@
+.bookingCard {
+    background: var(--surface-color);
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: var(--shadow-lg);
+    position: sticky;
+    top: 100px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.bookingCard:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 30px 60px rgba(0, 77, 64, 0.12);
+}
+
+.priceHeader {
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e0e0e0;
+    margin-bottom: 24px;
+}
+
+.priceGroup {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+.priceOld {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+.priceNew {
+    font-size: 2.25rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    letter-spacing: -0.02em;
+}
+
+.discountBadge {
+    background: linear-gradient(135deg, #FF5E14, #FF8A3D);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.perPerson {
+    font-size: 0.9rem;
+    color: #666;
+    margin: 0;
+}
+
+.formSection {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.inputGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: #333;
+    font-size: 0.95rem;
+}
+
+.dateInput,
+.select {
+    padding: 12px 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.2s ease;
+    font-family: inherit;
+}
+
+.dateInput:focus,
+.select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(0, 77, 64, 0.1);
+}
+
+.select {
+    cursor: pointer;
+    background: white;
+}
+
+.packageDesc {
+    font-size: 0.85rem;
+    color: #666;
+    margin: 0;
+    font-style: italic;
+}
+
+.counterRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+}
+
+.counterLabel {
+    font-size: 0.95rem;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.ageNote {
+    font-size: 0.75rem;
+    color: #999;
+    font-weight: 400;
+}
+
+.counter {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.counterBtn {
+    width: 36px;
+    height: 36px;
+    border: 2px solid var(--primary-color);
+    background: transparent;
+    color: var(--primary-color);
+    border-radius: 10px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+}
+
+.counterBtn:hover:not(:disabled) {
+    background: var(--primary-color);
+    color: white;
+    transform: scale(1.1);
+}
+
+.counterBtn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.counterValue {
+    min-width: 30px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.totalSection {
+    padding: 16px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    margin-top: 8px;
+}
+
+.totalRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.totalPrice {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.totalOld {
+    font-size: 0.9rem;
+    color: #999;
+    text-decoration: line-through;
+    font-weight: 400;
+}
+
+.totalNew {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.bookBtn,
+.adviseBtn {
+    padding: 14px 24px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.bookBtn {
+    background: var(--tropical-gradient);
+    color: white;
+    font-size: 1.1rem;
+    letter-spacing: 0.02em;
+}
+
+.bookBtn:hover:not(:disabled) {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 15px 30px rgba(0, 77, 64, 0.3);
+}
+
+.bookBtn:disabled {
+    background: #cbd5e1;
+    cursor: not-allowed;
+    transform: none;
+    opacity: 0.7;
+}
+
+.adviseBtn {
+    background: transparent;
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+}
+
+.adviseBtn:hover {
+    background: rgba(0, 77, 64, 0.05);
+}
+
+.note {
+    font-size: 0.8rem;
+    color: #999;
+    text-align: center;
+    margin: 8px 0 0 0;
+    font-style: italic;
+}
+
+@media (max-width: 1024px) {
+    .bookingCard {
+        position: static;
+        margin-bottom: 30px;
+    }
+}
+
+@media (max-width: 640px) {
+    .priceNew {
+        font-size: 1.6rem;
+    }
+
+    .counterRow {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .counter {
+        width: 100%;
+        justify-content: space-between;
+    }
+}

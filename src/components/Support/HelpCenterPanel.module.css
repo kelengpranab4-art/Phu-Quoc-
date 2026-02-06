@@ -1,0 +1,212 @@
+.panelWrapper {
+    position: fixed;
+    right: 0;
+    top: 0;
+    height: 100vh;
+    width: 400px;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-left: 1px solid rgba(255, 255, 255, 0.3);
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1);
+}
+
+.panelHeader {
+    padding: 30px;
+    background: var(--primary-color);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.headerContent h2 {
+    font-family: var(--font-playfair);
+    font-size: 1.5rem;
+    margin: 0;
+}
+
+.headerContent p {
+    font-size: 0.85rem;
+    opacity: 0.8;
+    margin: 5px 0 0 0;
+}
+
+.closeBtn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.closeBtn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: rotate(90deg);
+}
+
+.panelBody {
+    padding: 20px;
+    overflow-y: auto;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* Search Area */
+.searchBox {
+    position: relative;
+    margin-bottom: 10px;
+}
+
+.searchIcon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-light);
+    opacity: 0.5;
+}
+
+.searchInput {
+    width: 100%;
+    padding: 12px 15px 12px 45px;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    background: rgba(255, 255, 255, 0.5);
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.searchInput:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background: white;
+    box-shadow: 0 0 15px rgba(0, 77, 64, 0.1);
+}
+
+/* FAQ Section */
+.sectionTitle {
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    display: block;
+}
+
+.faqList {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.faqItem {
+    background: rgba(255, 255, 255, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.faqItem:hover {
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.faqHeader {
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.faqQuestion {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--secondary-color);
+}
+
+.chevron {
+    color: var(--primary-color);
+    transition: transform 0.3s ease;
+}
+
+.faqItem.expanded .chevron {
+    transform: rotate(90deg);
+}
+
+.faqAnswer {
+    padding: 0 15px 15px 15px;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--text-light);
+}
+
+/* Emergency Contacts */
+.emergencyGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.emergencyCard {
+    background: rgba(192, 57, 43, 0.05);
+    border: 1px solid rgba(192, 57, 43, 0.1);
+    padding: 12px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.emergencyCard span {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #c0392b;
+    text-transform: uppercase;
+}
+
+.emergencyCard strong {
+    font-size: 1rem;
+    color: var(--secondary-color);
+}
+
+.fullGuideLink {
+    margin-top: auto;
+    padding: 15px;
+    background: var(--primary-color);
+    color: white;
+    text-align: center;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+}
+
+.fullGuideLink:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 77, 64, 0.2);
+}
+
+@media (max-width: 480px) {
+    .panelWrapper {
+        width: 100%;
+    }
+}

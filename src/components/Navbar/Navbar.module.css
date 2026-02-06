@@ -1,0 +1,221 @@
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 2000;
+    transition: all 0.3s ease;
+    padding: 20px 0;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.scrolled {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: var(--shadow-sm);
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.scrolled .navLink {
+    color: var(--text-color);
+}
+
+.scrolled .logo {
+    color: var(--primary-color);
+}
+
+.navContainer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: var(--font-playfair);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+    z-index: 2001;
+    /* Ensure logo is clickable */
+}
+
+.logospan {
+    font-weight: 400;
+}
+
+/* Desktop Menu */
+.desktopMenu {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.navItem {
+    position: relative;
+    padding: 10px 0;
+}
+
+.navLink {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-color);
+    /* Default dark text on white navbar */
+    transition: color 0.3s ease;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.navLink:hover,
+.active {
+    color: var(--gold-text) !important;
+}
+
+.chevron {
+    transition: transform 0.3s ease;
+}
+
+.navItem:hover .chevron {
+    transform: rotate(180deg);
+}
+
+/* Dropdown Menu */
+.dropdownTrigger {
+    position: static;
+}
+
+.dropdownMenu {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 5px;
+    background: white;
+    min-width: 220px;
+    padding: 12px;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    z-index: 2100;
+}
+
+/* Connect the dropdown to the trigger to prevent closing on gap */
+.dropdownMenu::before {
+    content: '';
+    position: absolute;
+    top: -15px;
+    left: 0;
+    width: 100%;
+    height: 15px;
+    background: transparent;
+}
+
+.dropdownItem {
+    padding: 10px 15px;
+    border-radius: 8px;
+    color: var(--text-color);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    display: block;
+    white-space: nowrap;
+}
+
+.dropdownItem:hover {
+    background: rgba(179, 135, 40, 0.1);
+    color: var(--gold-text);
+    padding-left: 20px;
+}
+
+
+.mobileToggle {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    z-index: 2001;
+}
+
+.scrolled .mobileToggle {
+    color: var(--text-color);
+}
+
+/* Mobile Menu */
+.mobileMenu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    padding: 100px 20px 40px;
+    z-index: 2000;
+    overflow-y: auto;
+}
+
+.mobileNavItem {
+    width: 100%;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.mobileNavLink {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    font-family: var(--font-playfair);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-color);
+    padding: 20px 0;
+    text-align: left;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.mobileDropdown {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 20px;
+    background: var(--background-color);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.mobileDropdownItem {
+    padding: 12px 20px;
+    font-size: 1.1rem;
+    color: var(--text-light);
+    border-left: 2px solid transparent;
+}
+
+.mobileDropdownItem:hover {
+    color: var(--primary-color);
+    border-left-color: var(--gold-text);
+    background: rgba(0, 0, 0, 0.02);
+}
+
+@media (max-width: 1024px) {
+    .desktopMenu {
+        display: none;
+    }
+
+    .mobileToggle {
+        display: block;
+    }
+}
